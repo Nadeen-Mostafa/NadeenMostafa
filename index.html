@@ -59,7 +59,7 @@ h1,h2,h3,p{margin:0}
 .glow{position:fixed; z-index:-1; width:60vw; height:60vw; left:50%; top:-30vw; translate:-50% 0; border-radius:50%; background:radial-gradient(circle, var(--accbg), transparent 65%); pointer-events:none}
 
 /* ---------- loader ---------- */
-.loader{position:fixed; inset:0; z-index:200; background:var(--bg); display:grid; grid-template-rows:1fr auto; padding:calc(28px + env(safe-area-inset-top,0px)) var(--gr) calc(28px + env(safe-area-inset-bottom,0px)) var(--gx); cursor:pointer; animation:ldFailsafe .01s 6s forwards}
+.loader{position:fixed; inset:0; z-index:200; background:var(--bg); display:grid; grid-template-rows:1fr auto; padding:calc(28px + env(safe-area-inset-top,0px)) var(--gr) calc(28px + env(safe-area-inset-bottom,0px)) var(--gx); cursor:pointer; animation:ldFailsafe .01s 9s forwards}
 @keyframes ldFailsafe{to{opacity:0; visibility:hidden}}
 .ld-c{display:grid; place-items:center; align-content:center; gap:22px}
 .ld-mark{width:min(240px,52vw); height:auto; overflow:visible}
@@ -1700,18 +1700,18 @@ ${['Live Chat','Marketplace','Analytics Center'].map(t=>`<span><em></em>${t}</sp
     const ld=$('#loader'); let ldDone=false;
     const endLoader=()=>{ if(ldDone) return; ldDone=true; lenis&&lenis.start();
       G.timeline({onComplete:()=>{ ld.hidden=true; }})
-        .to('#ldMark, .ld-name',{y:-24, opacity:0, duration:.45, ease:'power2.in'})
+        .to('#ldMark, .ld-name',{y:-24, opacity:0, duration:.6, ease:'power2.in'})
         .to('.ld-foot',{opacity:0, duration:.3},'<')
-        .to(ld,{yPercent:-100, duration:.7, ease:'expo.inOut'},'-=.1')
+        .to(ld,{yPercent:-100, duration:.95, ease:'expo.inOut'},'-=.1')
         .add(heroIn,'-=.45'); };
     lenis&&lenis.stop();
     G.set('#ldMark path',{strokeDasharray:1, strokeDashoffset:1}); G.set('#ldMark .dot',{scale:0}); G.set('.ld-name span',{yPercent:110});
     const pct={v:0};
-    G.timeline({onComplete:()=>setTimeout(endLoader,60)})
-      .to('#ldMark path',{strokeDashoffset:0, duration:.8, ease:'power2.inOut'},0)
-      .to('#ldMark .dot',{scale:1, duration:.35, ease:'back.out(3)'},.75)
-      .to('.ld-name span',{yPercent:0, duration:.5, stagger:.06, ease:'expo.out'},.2)
-      .to(pct,{v:100, duration:.9, ease:'power2.inOut', onUpdate:()=>{ $('#ldPct').textContent=String(Math.round(pct.v)).padStart(3,'0'); G.set('#ldBar',{scaleX:pct.v/100}); }},0);
+    G.timeline({onComplete:()=>setTimeout(endLoader,600)})
+      .to('#ldMark path',{strokeDashoffset:0, duration:1.6, ease:'power1.inOut'},.1)
+      .to('#ldMark .dot',{scale:1, duration:.5, ease:'back.out(3)'},1.65)
+      .to('.ld-name span',{yPercent:0, duration:.8, stagger:.12, ease:'expo.out'},.6)
+      .to(pct,{v:100, duration:2.3, ease:'power1.inOut', onUpdate:()=>{ $('#ldPct').textContent=String(Math.round(pct.v)).padStart(3,'0'); G.set('#ldBar',{scaleX:pct.v/100}); }},0);
     ld.addEventListener('click',endLoader);
     G.utils.toArray('.tl').forEach(el=>G.from(el,{y:40, opacity:0, duration:.9, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 88%'}}));
     G.utils.toArray('.hh .note').forEach(el=>G.from(el,{opacity:0, scale:.6, rotation:-14, duration:.7, delay:.25, ease:'back.out(2.2)', scrollTrigger:{trigger:el, start:'top 90%'}}));
