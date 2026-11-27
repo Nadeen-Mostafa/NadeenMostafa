@@ -63,7 +63,7 @@ h1,h2,h3,p{margin:0}
 @keyframes ldFailsafe{to{opacity:0; visibility:hidden}}
 .ld-c{display:grid; place-items:center; align-content:center; gap:22px}
 .ld-mark{width:min(240px,52vw); height:auto; overflow:visible}
-.ld-mark path{fill:none; stroke:var(--ink); stroke-width:6; stroke-linecap:round; stroke-linejoin:round}
+.ld-mark path{fill:none; stroke:var(--ink); stroke-width:5.5; stroke-linecap:round; stroke-linejoin:round}
 .ld-mark .s{stroke:var(--acc)} .ld-mark .tip{fill:var(--ink); opacity:0}
 .ld-name{display:flex; gap:10px; color:var(--ink2); overflow:hidden}
 .ld-name span{display:inline-block}
@@ -1070,7 +1070,7 @@ html.lite .metro.in .mt-st .ping{animation:none}
 
 <div class="loader" id="loader" aria-hidden="true">
   <div class="ld-c">
-    <svg class="ld-mark" viewBox="14 14 80 52" id="ldMark"><path class="sg" pathLength="1" d="M20 60L20 20"/><path class="sg" pathLength="1" d="M20 20L44 60"/><path class="sg" pathLength="1" d="M44 20L66 48"/><path class="sg" pathLength="1" d="M66 48L88 20"/><path class="sg" pathLength="1" d="M88 20L88 60"/><path class="sg s" pathLength="1" d="M44 60L44 20"/><circle class="tip" r="3.7" cx="20" cy="60"/></svg>
+    <svg class="ld-mark" viewBox="14 14 80 52" id="ldMark"><path class="sg" pathLength="1" d="M20.5 60.5Q19 40 20 20"/><path class="sg" pathLength="1" d="M20 20Q33 39 44.5 60"/><path class="sg" pathLength="1" d="M44 19.5Q56 35 66 48.5"/><path class="sg" pathLength="1" d="M66 48.5Q76 33 88.5 20"/><path class="sg" pathLength="1" d="M88.5 20Q87 41 88 60.5"/><path class="sg s" pathLength="1" d="M44.5 60Q43 41 44 19.5"/><circle class="tip" r="3" cx="20" cy="60"/></svg>
     <p class="ld-name mono"><span>Nadeen</span><span>Mostafa</span></p>
   </div>
   <div class="ld-foot">
@@ -1705,13 +1705,13 @@ ${['Live Chat','Marketplace','Analytics Center'].map(t=>`<span><em></em>${t}</sp
         .to(ld,{yPercent:-100, duration:.95, ease:'expo.inOut'},'-=.1')
         .add(heroIn,'-=.45'); };
     lenis&&lenis.stop();
-    G.set('#ldMark path',{strokeDasharray:1, strokeDashoffset:1}); G.set('.ld-name span',{yPercent:110});
+    G.set('#ldMark path',{strokeDasharray:'1 2', strokeDashoffset:1, opacity:0}); G.set('.ld-name span',{yPercent:110});
     const pct={v:0};
     // handwriting: one pen, stroke by stroke, slowing into each corner; the tip leads the ink
     function writeNM(){ const sg=[...document.querySelectorAll('#ldMark .sg')], order=[0,1,5,2,3,4], tip=document.querySelector('#ldMark .tip'), tl=G.timeline();
       order.forEach(i=>{ const p=sg[i], L=p.getTotalLength(), green=p.classList.contains('s');
-        tl.to(p,{strokeDashoffset:0, duration:.09+L*.0058, ease:'sine.inOut', onStart:()=>{ G.set(tip,{opacity:1}); tip.style.fill=green?'var(--acc)':''; },
-          onUpdate:()=>{ const f=1-(parseFloat(G.getProperty(p,'strokeDashoffset'))||0), pt=p.getPointAtLength(L*f); tip.setAttribute('cx',pt.x); tip.setAttribute('cy',pt.y); }}).to({}, {duration:.05}); });
+        tl.to(p,{strokeDashoffset:0, duration:.07+L*.0062, ease:'power1.inOut', onStart:()=>{ G.set(p,{opacity:1}); G.set(tip,{opacity:1}); tip.style.fill=green?'var(--acc)':''; },
+          onUpdate:()=>{ const f=1-(parseFloat(G.getProperty(p,'strokeDashoffset'))||0), pt=p.getPointAtLength(L*f); tip.setAttribute('cx',pt.x); tip.setAttribute('cy',pt.y); }}).to({}, {duration:.025}); });
       return tl.to(tip,{opacity:0, duration:.2}); }
     G.timeline({onComplete:()=>setTimeout(endLoader,600)})
       .add(writeNM(),.1)
