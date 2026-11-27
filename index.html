@@ -1706,11 +1706,9 @@ ${['Live Chat','Marketplace','Analytics Center'].map(t=>`<span><em></em>${t}</sp
         .add(heroIn,'-=.45'); };
     lenis&&lenis.stop();
     G.set('#ldMark path',{strokeDasharray:1, strokeDashoffset:1}); G.set('.ld-name span',{yPercent:110});
-    const pct={v:0};
+    const pct={v:0}, pen={v:0};
     G.timeline({onComplete:()=>setTimeout(endLoader,600)})
-      .to('#ldMark .n',{strokeDashoffset:0, duration:.7, ease:'power1.inOut'},.1)
-      .to('#ldMark .s',{strokeDashoffset:0, duration:.45, ease:'power1.inOut'},.8)
-      .to('#ldMark .m',{strokeDashoffset:0, duration:.9, ease:'power1.inOut'},1.25)
+      .to(pen,{v:1, duration:2.1, ease:'sine.inOut', onUpdate:()=>{ const L=[86.6,40,111.2], T=237.8; let d=pen.v*T; ['n','s','m'].forEach((k,i)=>{ const f=Math.max(0,Math.min(1,d/L[i])); d-=L[i]; G.set('#ldMark .'+k,{strokeDashoffset:1-f}); }); }},.1)
       .to('.ld-name span',{yPercent:0, duration:.8, stagger:.12, ease:'expo.out'},.6)
       .to(pct,{v:100, duration:2.3, ease:'power1.inOut', onUpdate:()=>{ $('#ldPct').textContent=String(Math.round(pct.v)).padStart(3,'0'); G.set('#ldBar',{scaleX:pct.v/100}); }},0);
     ld.addEventListener('click',endLoader);
