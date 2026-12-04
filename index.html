@@ -1616,8 +1616,9 @@ ${['Live Chat','Marketplace','Analytics Center'].map(t=>`<span><em></em>${t}</sp
   /* ---------- rotating industry word ---------- */
   const INDUSTRIES=['fintech','healthcare','e-commerce','food delivery','education','AI products','logistics','travel','any industry'];
   let ii=0; const rw=()=>$('#rot .rw');
-  if(!reduce) setInterval(()=>{ ii=(ii+1)%INDUSTRIES.length; const el=rw();
-    if(G){ G.to(el,{yPercent:-100, opacity:0, duration:.35, ease:'power2.in', onComplete:()=>{ el.textContent=INDUSTRIES[ii]; G.fromTo(el,{yPercent:100, opacity:0},{yPercent:0, opacity:1, duration:.45, ease:'power3.out'}); }}); }
+  setInterval(()=>{ ii=(ii+1)%INDUSTRIES.length; const el=rw();
+    if(reduce){ el.style.transition='opacity .3s'; el.style.opacity=0; setTimeout(()=>{ el.textContent=INDUSTRIES[ii]; el.style.opacity=1; },300); }
+    else if(G){ G.to(el,{yPercent:-100, opacity:0, duration:.35, ease:'power2.in', onComplete:()=>{ el.textContent=INDUSTRIES[ii]; G.fromTo(el,{yPercent:100, opacity:0},{yPercent:0, opacity:1, duration:.45, ease:'power3.out'}); }}); }
     else el.textContent=INDUSTRIES[ii]; },2400);
 
   /* ---------- live ticks in mock UIs ---------- */
