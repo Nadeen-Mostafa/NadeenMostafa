@@ -171,6 +171,8 @@ h1,h2,h3,p{margin:0}
 .bw-done .hlink{color:var(--bw-ink2); background:none; border-left:0; border-right:0; border-top:0; font:inherit; cursor:pointer}
 .bw button:focus-visible{outline:2px solid var(--acc); outline-offset:2px}
 @media (max-width:900px){ .book{grid-template-columns:1fr} }
+.bw.bw-x{padding-top:0 !important}
+@media (max-width:900px){ .book:has(.bw-x){gap:28px} }
 @media (max-width:560px){ .bw-card{grid-template-columns:1fr} .bw-slots{border-left:0; border-top:1px solid var(--bw-line); padding-top:22px} #bwTimes{grid-template-columns:repeat(2,1fr)} .bw{padding-top:74px} .bw-chip{right:0} }
 /* ---------- UI polish ---------- */
 .sec{padding-block:clamp(70px,8vw,120px)}
@@ -1557,7 +1559,7 @@ ${['Live Chat','Marketplace','Analytics Center'].map(t=>`<span><em></em>${t}</sp
   // With a Google Calendar booking page link in CFG.meetUrl, the real calendar (only your free times) replaces the demo picker.
   // Embedded on your own site (e.g. Vercel); inside preview frames that block embeds it shows a button instead.
   if(CFG.meetUrl){ const bw=$('.bw'), canEmbed=/calendar\.google\.com\/calendar\/appointments/.test(CFG.meetUrl) && !/claude\.ai|claudeusercontent|^$/.test(location.hostname) && location.protocol!=='file:'; // short calendar.app.google links can't be embedded, so they open in a new tab
-    const url=CFG.meetUrl+(CFG.meetUrl.includes('?')?'&':'?')+'gv=true';
+    const url=CFG.meetUrl+(CFG.meetUrl.includes('?')?'&':'?')+'gv=true'; bw.classList.add('bw-x');
     bw.innerHTML = canEmbed ? `<div class="bw-embed"><iframe src="${url}" title="Book a call with Nadeen" loading="lazy"></iframe></div>`
       : `<div class="bw-done"><span class="bw-ok"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><p><b>Pick a time that suits you</b><span>30-minute intro call on Google Meet. Only the times I'm free are shown, and you'll get the invite by email.</span></p><a class="btn pri" href="${CFG.meetUrl}" target="_blank" rel="noopener">See open times ↗</a></div>`; }
   else
