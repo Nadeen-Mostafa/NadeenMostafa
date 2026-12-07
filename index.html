@@ -1660,6 +1660,37 @@ ${['Live Chat','Marketplace','Analytics Center'].map(t=>`<span><em></em>${t}</sp
       const r=w.getBoundingClientRect(), dx=e.clientX-(r.left+r.width/2), dy=e.clientY-(r.top+r.height/2);
       w.style.setProperty('--ga', (Math.abs(dx)/r.width>Math.abs(dy)/r.height ? (dx<0?'-45deg':'135deg') : (dy<0?'-45deg':'135deg'))); });
   })();
+  /* ---------- talabat foldable: unfolds open, then the phone slides in from the right ---------- */
+  (()=>{ const g=window.gsap; if(!g || matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('lite')) return;
+    const st=document.createElement('style');
+    st.textContent='.duo-open{transform-style:preserve-3d}.fx-flap{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:0% 50%;transform-style:preserve-3d;z-index:4;pointer-events:none}'
+      +'.fx-flap>i{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}'
+      +'.fx-flap .fr{border-radius:0 14% 18% 0 / 0 18% 18% 0}.fx-flap .fr>span{position:absolute;top:0;bottom:0;left:-100%;width:200%;background:#121316;padding:2.2%;box-sizing:border-box;display:block}'
+      +'.fx-flap .fr .duo-scr{border-radius:5.4% / 7%}'
+      +'.fx-flap .bk{transform:rotateY(180deg);background:linear-gradient(135deg,#2a2c31,#16171a 60%,#0e0f12);border-radius:14% 0 0 14% / 18% 0 0 18%;box-shadow:inset 0 0 0 1.5px #3b3e44}'
+      +'.fx-flap .bk::after{content:"";position:absolute;top:8%;left:8%;width:14%;aspect-ratio:1;border-radius:30%;background:#0b0c0e;box-shadow:inset 0 0 0 2px #3b3e44}';
+    document.head.appendChild(st);
+    const play=m=>{ if(m.__fx) return; m.__fx=1;
+      const dop=m.querySelector('.duo-open'), ph=m.querySelector('.duo-closed'); if(!dop) return;
+      const scrImg=dop.querySelector('.duo-scr img'); const src=scrImg&&scrImg.getAttribute('src');
+      const flap=document.createElement('span'); flap.className='fx-flap';
+      flap.innerHTML=`<i class="fr"><span><span class="duo-scr"><img src="${src}" alt="" draggable="false"></span></span></i><i class="bk"></i>`;
+      dop.appendChild(flap);
+      const tl=g.timeline({onComplete:()=>{ flap.remove(); g.set([dop,ph,scrImg],{clearProps:'all'}); }});
+      g.set(dop,{transformPerspective:1600, clipPath:'inset(0% 50% 0% 0% round 7% / 9%)'});
+      g.set(flap,{rotateY:-179, transformPerspective:1600});
+      if(ph) g.set(ph,{x:'160%', rotation:22, opacity:0});
+      tl.fromTo(dop,{y:50, opacity:0, scale:.9},{y:0, opacity:1, scale:1, duration:.7, ease:'power3.out'})
+        .fromTo(scrImg,{filter:'brightness(.25)'},{filter:'brightness(1)', duration:.9, ease:'power2.out'},'+=.05')
+        .to(flap,{rotateY:0, duration:1.15, ease:'power3.inOut'},'<')
+        .set(dop,{clipPath:'inset(0% 0% 0% 0% round 7% / 9%)'})
+        .fromTo(dop,{rotateY:-8},{rotateY:0, duration:.6, ease:'power2.out'},'-=.35');
+      if(ph) tl.to(ph,{x:0, rotation:0, opacity:1, duration:.9, ease:'back.out(1.5)'},'-=.45');
+    };
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ play(e.target); io.unobserve(e.target); } }),{threshold:.35});
+    const scan=()=>document.querySelectorAll('.duo-mock').forEach(m=>{ if(!m.__fxo){ m.__fxo=1; io.observe(m); } });
+    scan(); const sIn=document.getElementById('sIn'); if(sIn) new MutationObserver(scan).observe(sIn,{childList:true});
+  })();
   /* ---------- LinkedIn recommendations (verbatim) ---------- */
   const RECS=[
     {n:'Ramy Gamal', i:'RG', t:'Product Designer', rel:'Managed Nadeen directly', d:'Sep 2026',
@@ -1787,7 +1818,7 @@ ${['Live Chat','Marketplace','Analytics Center'].map(t=>`<span><em></em>${t}</sp
     ld.addEventListener('click',endLoader);
     G.utils.toArray('.tl').forEach(el=>G.from(el,{y:40, opacity:0, duration:.9, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 88%'}}));
     G.utils.toArray('.hh .note').forEach(el=>G.from(el,{opacity:0, scale:.6, rotation:-14, duration:.7, delay:.25, ease:'back.out(2.2)', scrollTrigger:{trigger:el, start:'top 90%'}}));
-    if(!lite) G.utils.toArray('.wk-frame').forEach(f=>{ if(f.classList.contains('duo-mock')){ const dop=f.querySelector('.duo-open'); G.fromTo(dop,{rotateY:-55, scale:.85, transformPerspective:1400, transformOrigin:'0% 50%'},{rotateY:0, scale:1, ease:'none', scrollTrigger:{trigger:f, start:'top 95%', end:'top 40%', scrub:true, onLeave:()=>G.set(dop,{clearProps:'transform'})}}); G.fromTo(f.querySelector('.duo-closed'),{y:120, rotate:12},{y:0, rotate:-6, ease:'none', scrollTrigger:{trigger:f, start:'top 95%', end:'top 35%', scrub:true}}); } else if(f.classList.contains('mock')){ const lid=f.querySelector('.lap-lid'); G.fromTo(lid,{rotateX:-75, transformPerspective:1400, transformOrigin:'50% 100%'},{rotateX:0, ease:'none', scrollTrigger:{trigger:f, start:'top 95%', end:'top 40%', scrub:true, onLeave:()=>G.set(lid,{clearProps:'transform'})}}); } else G.fromTo(f,{clipPath:'inset(10% 7% 10% 7% round 22px)'},{clipPath:'inset(0% 0% 0% 0% round 22px)', ease:'none', scrollTrigger:{trigger:f, start:'top 92%', end:'top 45%', scrub:true}});
+    if(!lite) G.utils.toArray('.wk-frame').forEach(f=>{ if(f.classList.contains('duo-mock')){ /* talabat unfold is handled by its own timeline below */ } else if(f.classList.contains('mock')){ const lid=f.querySelector('.lap-lid'); G.fromTo(lid,{rotateX:-75, transformPerspective:1400, transformOrigin:'50% 100%'},{rotateX:0, ease:'none', scrollTrigger:{trigger:f, start:'top 95%', end:'top 40%', scrub:true, onLeave:()=>G.set(lid,{clearProps:'transform'})}}); } else G.fromTo(f,{clipPath:'inset(10% 7% 10% 7% round 22px)'},{clipPath:'inset(0% 0% 0% 0% round 22px)', ease:'none', scrollTrigger:{trigger:f, start:'top 92%', end:'top 45%', scrub:true}});
       const im=f.querySelector('img'); if(im && !f.classList.contains('mock')) G.fromTo(im,{scale:1.16},{scale:1, ease:'none', scrollTrigger:{trigger:f, start:'top bottom', end:'bottom top', scrub:true}}); });
     G.utils.toArray('.wk-stk').forEach(el=>G.from(el,{scale:0, rotation:-35, duration:.8, ease:'back.out(2.6)', scrollTrigger:{trigger:el, start:'top 85%'}}));
     G.fromTo('.loop-path path',{strokeDashoffset:1},{strokeDashoffset:0, ease:'none', scrollTrigger:{trigger:'.loop', start:'top 85%', end:'bottom 55%', scrub:true}});
