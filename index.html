@@ -1649,7 +1649,7 @@ ${['Live Chat','Marketplace','Analytics Center'].map(t=>`<span><em></em>${t}</sp
 
     /* 2. Scroll expand: the case cover grows to full width as you start reading */
     const sheet=document.getElementById('sheet');
-    if(sheet){ const exp=()=>{ const m=sheet.querySelector('.s-mock'); if(!m) return; const sr=sheet.getBoundingClientRect(), top=m.getBoundingClientRect().top-sr.top, h=sheet.clientHeight, p=Math.max(0,Math.min(1,(h*.85-top)/(h*.6))), e=1-Math.pow(1-p,3);
+    if(sheet){ const exp=()=>{ const m=sheet.querySelector('.s-mock'); if(!m) return; if(m.classList.contains('tal')){ m.style.maxWidth=''; m.style.transform=''; return; } // talabat screens are low-res, so keep them at their natural size const sr=sheet.getBoundingClientRect(), top=m.getBoundingClientRect().top-sr.top, h=sheet.clientHeight, p=Math.max(0,Math.min(1,(h*.85-top)/(h*.6))), e=1-Math.pow(1-p,3);
         const full=Math.min(1160, sheet.clientWidth-48); m.style.maxWidth=(760+(Math.max(760,full)-760)*e)+'px'; m.style.transform=`translateY(${(1-e)*12}px)`; };
       sheet.addEventListener('scroll',exp,{passive:true}); addEventListener('resize',exp);
       const sIn=document.getElementById('sIn'); if(sIn) new MutationObserver(exp).observe(sIn,{childList:true}); }
