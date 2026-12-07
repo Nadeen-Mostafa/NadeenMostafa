@@ -1470,7 +1470,7 @@ ${['Live Chat','Marketplace','Analytics Center'].map(t=>`<span><em></em>${t}</sp
   $('#clRow').innerHTML=`<p class="off-t">My designs are used by</p><p class="used-l" dir="ltr">${CLIENTS.map(c=>`<span>${c.name}</span>`).join('')}</p>`;
   // Courses: status 'done' or 'progress'; add a url to link a certificate
   const COURSES=[
-    {name:'Google Analytics', org:'Google', topic:'Analytics & data', status:'progress', year:'2026', url:''},
+    {name:'Google Analytics', org:'Google', topic:'Analytics & data', status:'done', year:'2026', url:''},
     {name:'AI Essentials', org:'ALX', topic:'AI products', status:'progress', year:'2026', url:''},
     {name:'Extracurricular Activities', org:'Empower Hub', topic:'Personal development', status:'done', year:'2026', url:''},
     {name:'Foundations of User Experience (UX) Design', org:'Google', topic:'UX design', status:'done', year:'2022', url:'https://coursera.org/share/6130a30953c2e722aed9ef8348fb0d30'},
@@ -1596,6 +1596,24 @@ ${['Live Chat','Marketplace','Analytics Center'].map(t=>`<span><em></em>${t}</sp
     // start on the month of the first open day
     let f=new Date(first); while(!ok(f)) f.setDate(f.getDate()+1); view=new Date(f.getFullYear(), f.getMonth(), 1); sel=f; draw(); times(); })();
 
+  /* ---------- phone + email at top of hero ---------- */
+  (()=>{ const host=document.querySelector('.hero > div') || document.querySelector('.hero'); if(!host || document.querySelector('.hc-row')) return;
+    const st=document.createElement('style');
+    st.textContent='.hc-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.hc-row a{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line2);border-radius:999px;background:var(--card,transparent);color:var(--ink2);font-size:.9rem;font-weight:500;text-decoration:none;direction:ltr;unicode-bidi:isolate;transition:color .2s,border-color .2s,background .2s}.hc-row a:hover,.hc-row a:focus-visible{color:var(--acc);border-color:var(--acc)}.hc-row svg{flex:none}';
+    document.head.appendChild(st);
+    const ic=d=>`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const row=document.createElement('div'); row.className='hc-row';
+    row.innerHTML=`<a href="tel:+201011499927" aria-label="Call +20 101 149 9927">${ic('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>')}+20 101 149 9927</a><a href="mailto:nadeen.mostafa28@gmail.com">${ic('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>')}nadeen.mostafa28@gmail.com</a>`;
+    host.insertBefore(row, host.firstChild);
+  })();
+  /* ---------- whole booking card clickable ---------- */
+  (()=>{ const st=document.createElement('style');
+    st.textContent='.bw{cursor:pointer}.bw .bw-chip,.bw .bw-done,.bw .bw-card{transition:transform .25s ease,box-shadow .25s ease}.bw:hover .bw-done,.bw:hover .bw-card{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(16,185,129,.45)}.bw:hover .bw-chip{transform:translateY(-2px)}@media (prefers-reduced-motion:reduce){.bw:hover .bw-done,.bw:hover .bw-card,.bw:hover .bw-chip{transform:none}}';
+    document.head.appendChild(st);
+    document.addEventListener('click',e=>{ const bw=e.target.closest('.bw'); if(!bw || e.target.closest('a,button,input,iframe')) return;
+      const a=bw.querySelector('a.btn[href]'); if(!a) return; const h=a.getAttribute('href');
+      if(h && h!=='#') window.open(a.href,'_blank','noopener'); else a.click(); });
+  })();
   /* ---------- LinkedIn recommendations (verbatim) ---------- */
   const RECS=[
     {n:'Ramy Gamal', i:'RG', t:'Product Designer', rel:'Managed Nadeen directly', d:'Sep 2026',
