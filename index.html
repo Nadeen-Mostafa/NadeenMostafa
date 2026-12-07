@@ -1618,34 +1618,14 @@ ${['Live Chat','Marketplace','Analytics Center'].map(t=>`<span><em></em>${t}</sp
       const a=bw.querySelector('a.btn[href]'); if(!a) return; const h=a.getAttribute('href');
       if(h && h!=='#') window.open(a.href,'_blank','noopener'); else a.click(); });
   })();
-  /* ---------- creative effects: cursor grid, scroll expand, glare hover ---------- */
+  /* ---------- creative effects: scroll expand, glare hover ---------- */
   (()=>{ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches, fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
     if(rm) return;
     const st=document.createElement('style');
-    st.textContent='.fx-grid{position:fixed;inset:0;z-index:-1;pointer-events:none;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%)}'
-     +'.fx-glr{position:absolute;inset:0;pointer-events:none;z-index:3;border-radius:inherit;background:linear-gradient(var(--ga,-45deg),transparent 38%,rgba(255,255,255,.55) 50%,transparent 62%);background-size:260% 260%;background-position:100% 100%;opacity:0;transition:background-position .8s cubic-bezier(.2,.7,.2,1),opacity .3s}'
+    st.textContent='.fx-glr{position:absolute;inset:0;pointer-events:none;z-index:3;border-radius:inherit;background:linear-gradient(var(--ga,-45deg),transparent 38%,rgba(255,255,255,.55) 50%,transparent 62%);background-size:260% 260%;background-position:100% 100%;opacity:0;transition:background-position .8s cubic-bezier(.2,.7,.2,1),opacity .3s}'
      +'.wk-media:hover .fx-glr{opacity:1;background-position:0 0}'
      +'.lap-scr,.duo-scr{position:relative}';
     document.head.appendChild(st);
-
-    /* 1. Cursor grid: the hero's background grid lights up under the cursor; a click sends a pulse */
-    if(fine){ const cv=document.createElement('canvas'); cv.className='fx-grid'; cv.setAttribute('aria-hidden','true');
-      const bg=document.querySelector('.bg-grid'); (bg&&bg.parentNode?bg.parentNode.insertBefore(cv,bg.nextSibling):document.body.prepend(cv));
-      const cx=cv.getContext('2d'), S=64, cells=new Map(), rings=[]; let W=0,H=0,dpr=1,raf=0,acc='16,185,129';
-      const size=()=>{ dpr=Math.min(2,devicePixelRatio||1); W=innerWidth; H=innerHeight; cv.width=W*dpr; cv.height=H*dpr; cv.style.width=W+'px'; cv.style.height=H+'px'; cx.setTransform(dpr,0,0,dpr,0,0); };
-      const col=()=>{ const v=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim(); const m=v.match(/^#([\da-f]{6})$/i); if(m){ const n=parseInt(m[1],16); acc=[n>>16,n>>8&255,n&255].join(','); } };
-      size(); col(); addEventListener('resize',size);
-      new MutationObserver(col).observe(document.documentElement,{attributes:true,attributeFilter:['class','data-theme','style']});
-      const near=()=>scrollY<innerHeight*1.1;
-      const bump=(i,j,v)=>{ const k=i+','+j; cells.set(k,Math.min(1,Math.max(cells.get(k)||0,v))); };
-      const loop=()=>{ cx.clearRect(0,0,W,H); let live=rings.length>0;
-        cells.forEach((v,k)=>{ const [i,j]=k.split(',').map(Number); cx.fillStyle=`rgba(${acc},${(v*.22).toFixed(3)})`; cx.fillRect(i*S+1,j*S+1,S-1,S-1); cx.strokeStyle=`rgba(${acc},${(v*.55).toFixed(3)})`; cx.strokeRect(i*S+.5,j*S+.5,S,S); const nv=v-.025; if(nv<=0) cells.delete(k); else { cells.set(k,nv); live=true; } });
-        for(let r=rings.length-1;r>=0;r--){ const g=rings[r]; g.t+=1; const rad=g.t*.35; for(let i=Math.floor(g.i-rad);i<=g.i+rad;i++) for(let j=Math.floor(g.j-rad);j<=g.j+rad;j++){ const d=Math.hypot(i-g.i,j-g.j); if(Math.abs(d-rad)<.6) bump(i,j,.8*(1-g.t/40)); } if(g.t>40) rings.splice(r,1); }
-        raf=live?requestAnimationFrame(loop):0; };
-      const kick=()=>{ if(!raf) raf=requestAnimationFrame(loop); };
-      addEventListener('pointermove',e=>{ if(!near()) return; const i=Math.floor(e.clientX/S), j=Math.floor(e.clientY/S); bump(i,j,1); [[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>bump(i+a,j+b,.35)); kick(); },{passive:true});
-      addEventListener('pointerdown',e=>{ if(!near()||e.target.closest('a,button,input,.sheet')) return; rings.push({i:Math.floor(e.clientX/S),j:Math.floor(e.clientY/S),t:0}); kick(); });
-    }
 
     /* 2. Scroll expand: the case cover grows to full width as you start reading */
     const sheet=document.getElementById('sheet');
