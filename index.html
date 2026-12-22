@@ -9,10 +9,10 @@
 <meta property="og:title" content="Nadeen Mostafa, Product Designer">
 <meta property="og:description" content="Live operations dashboards, mobile apps and foldable concepts, designed for any industry.">
 <meta property="og:url" content="https://nadeen-mostafa.vercel.app/">
-<meta property="og:image" content="https://nadeen-mostafa.vercel.app/og-image.png">
+<meta property="og:image" content="https://nadeen-mostafa.vercel.app/og-image-2.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://nadeen-mostafa.vercel.app/og-image.png">
+<meta name="twitter:image" content="https://nadeen-mostafa.vercel.app/og-image-2.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111413'/%3E%3Cpath d='M7 23V9L14 23M14 9L20 18L26 9V23' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 23V9' stroke='%2334D399' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -356,7 +356,8 @@ body.m-open .menu-b span:first-child{rotate:45deg; translate:0 3.3px} body.m-ope
 .tape{position:absolute; top:-11px; left:50%; width:78px; height:24px; translate:-50% 0; rotate:-4deg; background:rgba(250,232,160,.72); box-shadow:0 1px 3px rgba(0,0,0,.12); z-index:2}
 .pol1{left:2%; top:4%; width:57%; --r:-5deg; --d:6.5s; z-index:2}
 .pol2{right:0; top:22%; width:50%; --r:6deg; --d:7.5s; z-index:3}
-.pol3{left:16%; bottom:0; width:40%; --r:-2.5deg; --d:8.5s; z-index:4}
+.pol3{left:4%; bottom:0; width:40%; --r:-2.5deg; --d:8.5s; z-index:4}
+[dir=rtl] .pol1 .pol-cap{padding-right:15%; font-size:clamp(1rem,1.35vw,1.25rem)}
 .pol2 .tape{left:30%; rotate:5deg}
 .pol3 .tape{background:rgba(180,230,210,.7)}
 @keyframes bob{from{translate:0 0} to{translate:0 -12px}}
@@ -367,9 +368,10 @@ body.m-open .menu-b span:first-child{rotate:45deg; translate:0 3.3px} body.m-ope
 .fcur{position:absolute; z-index:10; pointer-events:none; display:flex; align-items:flex-start; animation:wander 16s ease-in-out infinite}
 .fcur svg{width:20px; height:20px; fill:var(--acc); stroke:#fff; stroke-width:1.5; filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
 .fcur span{margin:16px 0 0 -4px; background:var(--acc); color:#fff; font-size:.75rem; font-weight:600; padding:3px 8px; border-radius:6px 6px 6px 2px; white-space:nowrap}
-@keyframes wander{0%,8%{left:52%; top:14%} 25%,33%{left:28%; top:46%} 50%,58%{left:74%; top:58%} 75%,83%{left:36%; top:82%} 100%{left:52%; top:14%}}
+@keyframes wander{0%,100%{left:52%; top:86%} 30%{left:66%; top:80%} 60%{left:74%; top:88%} 80%{left:58%; top:92%}}
 @media (max-width:980px){ .desk{height:min(460px,62vh); min-height:360px} .h1.big{font-size:clamp(4rem,19vw,7rem)} }
-@media (max-width:520px){ .pol1{width:72%} .pol2{width:60%; top:28%} .pol3{width:52%; left:6%} .pol-cap{font-size:1.05rem} .fcur{display:none} }
+@media (min-width:981px) and (max-height:820px){ .pol1{width:47%; top:0; left:6%} .pol2{width:44%; right:3%; top:16%} .pol3{width:32%; left:9%; bottom:-7%} [dir=rtl] .pol .pol-cap{font-size:.92rem; padding-right:4px; white-space:nowrap} }
+@media (max-width:520px){ .pol1{width:72%} .pol2{width:60%; top:28%} .pol3{width:42%; left:0} .pol-cap{font-size:1.05rem} .fcur{display:none} }
 @media (prefers-reduced-motion: reduce){ .pol, .doodle, .fcur{animation:none} }
 /* ---------- 3D ring ---------- */
 .deck{position:relative; display:grid; gap:14px}
@@ -1581,7 +1583,7 @@ ${['Live Chat','Marketplace','Analytics Center'].map(t=>`<span><em></em>${t}</sp
     <div class="wk-txt"><p class="wk-n mono">0${i+1} · ${c.sample?'Sample · ':''}${c.tag}</p><h3>${c.title}</h3><p class="wk-one">${c.one}</p>${c.res?`<p class="wk-res"><i aria-hidden="true">✓</i>${c.res}</p>`:''}<div class="wk-tags">${c.tags.map(t=>`<span>${t}</span>`).join('')}</div><button class="hbtn" type="button" data-open="${i}">Read the case <span class="ar">→</span></button></div></article>`).join('');
   $$('[data-open]').forEach(b=>b.addEventListener('click',()=>openCase(+b.dataset.open)));
   /* ---------- snapshots ---------- */
-  const SNAPS=[{"t": "WideBot website", "d": "Company website · redesign", "full": 1, "s": [["sn_wbsite_1", "Home"], ["sn_wbsite_2", "AQL section"], ["sn_wbsite_3", "Platform section"]], "c": "#B9D2F3"}, {"t": "El Abd", "d": "Landing page · unofficial concept", "s": [["sn_elabd_1", "Hero"], ["sn_elabd_2", "Kahk steps"], ["sn_elabd_3", "Build your box"]], "c": "#8F1730"}, {"t": "MIR", "d": "Website · volunteer work", "s": [["sn_mir_1", "Home"], ["sn_mir_2", "Research camp"], ["sn_mir_3", "About"]], "c": "#2F62F5"}, {"t": "talabat on iPhone Duo", "d": "Mobile app · unofficial concept", "s": [["cover", "Cover"], ["order", "Menu and cart"], ["tracking", "Order tracking"]], "c": "#FFD3BA", "dev": "tal_open"}, {"t": "Vice Dusk", "d": "Game UI and design system · fan concept", "s": [["sn_vice_1", "Garage"], ["sn_vice_2", "Map"], ["sn_vice_3", "Character select"]], "c": "#4A2A78"}, {"t": "WideBot and Hulul", "d": "Web platforms · shipped", "s": [["ops_full", "Live operations"], ["sla_cover", "SLA analytics"], ["ai_list", "AI Knowledge"]], "c": "#BFE3D6"}, {"t": "Mosaed", "d": "AI support agent · hackathon project", "s": [["sn_mosaed_1", "Live demo"], ["sn_mosaed_2", "Owner report"], ["sn_mosaed_3", "Arabic version"]], "c": "#F5B83D"}];
+  const SNAPS=[{"t": "WideBot website", "d": "Company website · redesign", "full": 1, "s": [["sn_wbsite_1", "Home"], ["sn_wbsite_2", "AQL section"], ["sn_wbsite_3", "Platform section"]], "c": "#B9D2F3"}, {"t": "El Abd", "d": "Landing page · unofficial concept", "s": [["sn_elabd_1", "Hero"], ["sn_elabd_2", "Kahk steps"], ["sn_elabd_3", "Build your box"]], "c": "#8F1730"}, {"t": "MIR", "d": "Website · volunteer work", "s": [["sn_mir_1", "Home"], ["sn_mir_2", "Research camp"], ["sn_mir_3", "About"]], "c": "#2F62F5"}, {"t": "Vice Dusk", "d": "Game UI and design system · fan concept", "s": [["sn_vice_1", "Garage"], ["sn_vice_2", "Map"], ["sn_vice_3", "Character select"]], "c": "#4A2A78"}, {"t": "Mosaed", "d": "AI support agent · hackathon project", "s": [["sn_mosaed_1", "Live demo"], ["sn_mosaed_2", "Owner report"], ["sn_mosaed_3", "Arabic version"]], "c": "#F5B83D"}];
   $('#snaps').innerHTML=SNAPS.map((p,i)=>`<button type="button" class="sn-card${p.full?' full':''}" data-snap="${i}"><span class="sn-st${p.dev?' dev':''}" style="--sb:${p.c}">${p.s.map(([k],n)=>`<img src="${IMG[n||!p.dev?k:p.dev]}" alt="" loading="lazy">`).join('')}</span><span class="sn-cap"><b>${p.t}</b><i>${p.s.length} screens</i></span><span class="sn-d">${p.d}</span></button>`).join('');
   // fan the three screens out: on hover or focus with a mouse, when centred on screen on touch
   (()=>{ const cs=$$('#snaps .sn-card');
@@ -1831,7 +1833,7 @@ ${['Live Chat','Marketplace','Analytics Center'].map(t=>`<span><em></em>${t}</sp
     if($('.bw-chip')) G.from('.bw-chip',{y:-24, x:20, opacity:0, rotation:6, duration:.8, delay:.3, ease:'back.out(1.8)', scrollTrigger:{trigger:'.book', start:'top 80%'}});
     G.utils.toArray('.case .draw').forEach(p=>G.fromTo(p,{strokeDashoffset:1},{strokeDashoffset:0, duration:1.6, ease:'power2.out', scrollTrigger:{trigger:p, start:'top 85%'}}));
     // active nav link
-    [['courses','experience'],['work','work'],['approach','approach'],['experience','experience'],['recommendations','experience'],['contact','contact']].forEach(([id,nv])=>ST.create({trigger:'#'+id, start:'top 50%', end:'bottom 50%', onToggle:s=>{ if(s.isActive) $$('.links a').forEach(a=>a.classList.toggle('on',a.dataset.go===nv)); }}));
+    [['courses','experience'],['work','work'],['snapshots','work'],['approach','approach'],['experience','experience'],['recommendations','experience'],['contact','contact']].forEach(([id,nv])=>ST.create({trigger:'#'+id, start:'top 50%', end:'bottom 50%', onToggle:s=>{ if(s.isActive) $$('.links a').forEach(a=>a.classList.toggle('on',a.dataset.go===nv)); }}));
     ST.create({trigger:'.hero', start:'top top', end:'bottom 50%', onToggle:s=>{ if(s.isActive) $$('.links a').forEach(a=>a.classList.remove('on')); }});
     if(!lite) G.fromTo('.ctl',{'--ctlp':0},{'--ctlp':1, ease:'none', scrollTrigger:{trigger:'.ctl', start:'top 80%', end:'bottom 60%', scrub:.6}});
     G.from('.ctl-dot',{scale:0, duration:.5, stagger:.15, ease:'back.out(2.5)', scrollTrigger:{trigger:'.ctl', start:'top 80%'}});
