@@ -271,19 +271,18 @@ body.m-open .menu-b span:first-child{rotate:45deg; translate:0 3.3px} body.m-ope
 .sn-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(36px,4.5vw,64px) clamp(20px,2.4vw,32px)}
 .sn-card{display:block; width:100%; padding:0; border:0; background:none; font:inherit; color:inherit; text-align:start; cursor:pointer}
 .sn-card:focus-visible{outline:none} .sn-card:focus-visible .sn-st{outline:3px solid var(--focus); outline-offset:4px}
-.sn-st{display:grid; place-items:center; position:relative; overflow:hidden; aspect-ratio:3/2; border-radius:20px; background:var(--sb)}
-.sn-st img{display:block; width:86%; height:auto; border-radius:10px; box-shadow:0 24px 48px -20px rgba(10,14,24,.45); transition:translate .4s cubic-bezier(.2,.8,.2,1)}
-.sn-card:hover .sn-st img{translate:0 -6px}
-.sn-st.dev img{width:64%; box-sizing:border-box; border:9px solid #17120F; border-radius:24px}
+.sn-st{display:block; position:relative; overflow:hidden; aspect-ratio:3/2; border-radius:20px; background:var(--sb)}
+.sn-st img{position:absolute; left:50%; top:50%; width:70%; height:auto; border-radius:10px; translate:-50% -50%; box-shadow:0 20px 44px -20px rgba(10,14,24,.6); transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.sn-st img:nth-child(1){z-index:3} .sn-st img:nth-child(2){z-index:2; transform:translateX(3%) rotate(4deg) scale(.96)} .sn-st img:nth-child(3){z-index:1; transform:translateX(-3%) rotate(-4deg) scale(.96)}
+.sn-card.go img:nth-child(1){transform:translateY(12%) scale(.86)} .sn-card.go img:nth-child(2){transform:translate(31%,-14%) rotate(9deg) scale(.78)} .sn-card.go img:nth-child(3){transform:translate(-31%,-14%) rotate(-9deg) scale(.78)}
+.sn-st.dev img:first-child{width:58%; box-sizing:border-box; border:8px solid #17120F; border-radius:22px}
 .sn-cap{display:flex; justify-content:space-between; align-items:baseline; gap:16px; margin-top:18px}
 .sn-cap b{font-weight:700; font-size:clamp(1.2rem,1.6vw,1.4rem); letter-spacing:-.02em; line-height:1.25}
 .sn-cap i{font-style:normal; color:var(--ink3); font-size:.92rem; white-space:nowrap}
 .sn-d{display:block; color:var(--ink2); font-size:1rem; margin-top:3px; line-height:1.5}
-.sn-st .b2{display:none}
-@media (min-width:761px){ .sn-card.full{grid-column:1/-1} .full .sn-st{aspect-ratio:auto; grid-template-columns:1fr 1fr; gap:clamp(16px,2.4vw,32px); padding:clamp(28px,3.4vw,44px); direction:ltr}
-  .full .sn-st img, .full .sn-st .b2{display:block; width:100%} }
-@media (max-width:760px){ .sn-grid{grid-template-columns:1fr} .sn-st{border-radius:16px} .sn-st img{width:90%; border-radius:7px} .sn-st.dev img{border-width:6px; border-radius:16px} }
-@media (prefers-reduced-motion:reduce){ .sn-st img{transition:none} .sn-card:hover .sn-st img{translate:none} }
+@media (min-width:761px){ .sn-card.full{grid-column:1/-1} .full .sn-st{aspect-ratio:2.3} .full .sn-st img{width:50%} }
+@media (max-width:760px){ .sn-grid{grid-template-columns:1fr} .sn-st{border-radius:16px} .sn-st img{border-radius:7px} .sn-st.dev img:first-child{border-width:5px; border-radius:14px} }
+@media (prefers-reduced-motion:reduce){ .sn-st img{transition:none} }
 .snv{position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#0B0C0E; color:#F2F4F6}
 .snv[open]{display:grid; grid-template-rows:auto minmax(0,1fr) auto}
 .snv header, .snv footer{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px max(20px,2vw)}
@@ -1583,7 +1582,11 @@ ${['Live Chat','Marketplace','Analytics Center'].map(t=>`<span><em></em>${t}</sp
   $$('[data-open]').forEach(b=>b.addEventListener('click',()=>openCase(+b.dataset.open)));
   /* ---------- snapshots ---------- */
   const SNAPS=[{"t": "WideBot website", "d": "Company website · redesign", "full": 1, "s": [["sn_wbsite_1", "Home"], ["sn_wbsite_2", "AQL section"], ["sn_wbsite_3", "Platform section"]], "c": "#B9D2F3"}, {"t": "El Abd", "d": "Landing page · unofficial concept", "s": [["sn_elabd_1", "Hero"], ["sn_elabd_2", "Kahk steps"], ["sn_elabd_3", "Build your box"]], "c": "#8F1730"}, {"t": "MIR", "d": "Website · volunteer work", "s": [["sn_mir_1", "Home"], ["sn_mir_2", "Research camp"], ["sn_mir_3", "About"]], "c": "#2F62F5"}, {"t": "talabat on iPhone Duo", "d": "Mobile app · unofficial concept", "s": [["cover", "Cover"], ["order", "Menu and cart"], ["tracking", "Order tracking"]], "c": "#FFD3BA", "dev": "tal_open"}, {"t": "Vice Dusk", "d": "Game UI and design system · fan concept", "s": [["sn_vice_1", "Garage"], ["sn_vice_2", "Map"], ["sn_vice_3", "Character select"]], "c": "#4A2A78"}, {"t": "WideBot and Hulul", "d": "Web platforms · shipped", "s": [["ops_full", "Live operations"], ["sla_cover", "SLA analytics"], ["ai_list", "AI Knowledge"]], "c": "#BFE3D6"}, {"t": "Mosaed", "d": "AI support agent · hackathon project", "s": [["sn_mosaed_1", "Live demo"], ["sn_mosaed_2", "Owner report"], ["sn_mosaed_3", "Arabic version"]], "c": "#F5B83D"}];
-  $('#snaps').innerHTML=SNAPS.map((p,i)=>`<button type="button" class="sn-card${p.full?' full':''}" data-snap="${i}"><span class="sn-st${p.dev?' dev':''}" style="--sb:${p.c}"><img src="${IMG[p.dev||p.s[0][0]]}" alt="" loading="lazy" decoding="async">${p.full?`<img class="b2" src="${IMG[p.s[1][0]]}" alt="" loading="lazy" decoding="async">`:''}</span><span class="sn-cap"><b>${p.t}</b><i>${p.s.length} screens</i></span><span class="sn-d">${p.d}</span></button>`).join('');
+  $('#snaps').innerHTML=SNAPS.map((p,i)=>`<button type="button" class="sn-card${p.full?' full':''}" data-snap="${i}"><span class="sn-st${p.dev?' dev':''}" style="--sb:${p.c}">${p.s.map(([k],n)=>`<img src="${IMG[n||!p.dev?k:p.dev]}" alt="" loading="lazy">`).join('')}</span><span class="sn-cap"><b>${p.t}</b><i>${p.s.length} screens</i></span><span class="sn-d">${p.d}</span></button>`).join('');
+  // fan the three screens out: on hover or focus with a mouse, when centred on screen on touch
+  (()=>{ const cs=$$('#snaps .sn-card');
+    if(matchMedia('(hover:none)').matches){ if('IntersectionObserver' in window){ const o=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('go',e.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'}); cs.forEach(c=>o.observe(c)); } }
+    else cs.forEach(c=>[['pointerenter',1],['pointerleave',0],['focus',1],['blur',0]].forEach(([e,on])=>c.addEventListener(e,()=>c.classList.toggle('go',!!on)))); })();
   (()=>{ const v=$('#snv'); let p, k=0;
     const show=()=>{ const [key,n]=p.s[k]; $('#snvI').src=IMG[key]; $('#snvI').alt=n; $('#snvT').textContent=p.t; $('#snvD').textContent=p.d; $('#snvN').textContent=n; $('#snvC').textContent=`${k+1} / ${p.s.length}`; };
     const step=d=>{ k=(k+d+p.s.length)%p.s.length; show(); };
